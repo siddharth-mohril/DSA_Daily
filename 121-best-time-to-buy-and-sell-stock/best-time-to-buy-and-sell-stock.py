@@ -1,16 +1,18 @@
 class Solution:
-    def maxProfit(self, prices: List[int]) -> int:
-        L = 0  # Buy day
-        R = 1  # Sell day
-        max_profit = 0
-        
+    def maxProfit(self, prices: list[int]) -> int:
+        best = 0
+        L = 0
+        R = 1
+
         while R < len(prices):
-            if prices[L] < prices[R]:
-                profit = prices[R] - prices[L]
-                max_profit = max(max_profit, profit)
-            else:
+
+            if prices[R] < prices[L]:
                 L = R
-                
-            R += 1
+
+            if best < prices[R] - prices[L]:
+                best = prices[R]- prices[L]
             
-        return max_profit
+            R += 1
+
+        return best
+        
